@@ -1,477 +1,298 @@
+
 <!DOCTYPE html>
-
 <html lang="zh-TW">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>給妳的小禮物 ❤️</title>
 
-
-
 <style>
-
-
-
-*{
-
-    margin:0;
-
-    padding:0;
-
-    box-sizing:border-box;
-
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-
-
-body{
-
-    height:100vh;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    background:linear-gradient(135deg,#ffcad4,#fff0f5);
-
-    overflow:hidden;
-
-    font-family:"Microsoft JhengHei",sans-serif;
-
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffcad4, #fff0f5);
+    font-family: "Microsoft JhengHei", sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
-
-
-.container{
-
-    text-align:center;
-
-    padding:20px;
-
+.container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
-
-
-.gift-box{
-
-    font-size:120px;
-
-    cursor:pointer;
-
-    animation:shake 2s infinite;
-
-    transition:.3s;
-
+.gift-box {
+    font-size: 110px;
+    cursor: pointer;
+    display: inline-block;
+    animation: shake 2s infinite;
+    transition: .3s;
+    user-select: none;
 }
 
-
-
-.gift-box:hover{
-
-    transform:scale(1.1);
-
+.gift-box:hover {
+    transform: scale(1.1);
 }
 
-
-
-@keyframes shake{
-
-    0%,100%{transform:rotate(0);}
-
-    20%{transform:rotate(-8deg);}
-
-    40%{transform:rotate(8deg);}
-
-    60%{transform:rotate(-8deg);}
-
-    80%{transform:rotate(8deg);}
-
+@keyframes shake {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(8deg); }
+    60% { transform: rotate(-8deg); }
+    80% { transform: rotate(8deg); }
 }
 
-
-
-.opening{
-
-    animation:openGift 1.2s forwards;
-
+.opening {
+    animation: openGift 1.2s forwards;
+    pointer-events: none;
 }
 
+@keyframes openGift {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        filter: drop-shadow(0 0 50px gold);
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
 
+#giftSection h2 {
+    color: #a63d62;
+    font-size: 22px;
+    margin-top: 15px;
+}
 
-@keyframes openGift{
+.tip {
+    margin-top: 12px;
+    color: #885c6c;
+    font-size: 15px;
+}
 
-    0%{
+.card {
+    display: none;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 32px 24px;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(150, 70, 100, 0.18);
+    animation: showCard 1.2s ease;
+    text-align: left;
+}
 
-        transform:scale(1);
+@keyframes showCard {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        opacity:1;
+h1 {
+    color: #d94f7c;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
+}
 
+.text {
+    color: #62545a;
+    font-size: 16px;
+    line-height: 2;
+    letter-spacing: 0.3px;
+}
+
+.text p {
+    margin-bottom: 18px;
+}
+
+.highlight {
+    margin-top: 22px;
+    padding: 16px;
+    background: #fff0f5;
+    border-radius: 15px;
+    color: #c74672;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.9;
+    text-align: center;
+}
+
+.heart-final {
+    margin-top: 22px;
+    font-size: 35px;
+    text-align: center;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 10;
+    animation: fly 4s linear forwards;
+}
+
+@keyframes fly {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) rotate(25deg) scale(1.6);
+    }
+}
+
+@media (max-width: 400px) {
+    .card {
+        padding: 26px 20px;
     }
 
-
-
-    50%{
-
-        transform:scale(1.5);
-
-        filter:drop-shadow(0 0 50px gold);
-
+    h1 {
+        font-size: 25px;
     }
 
-
-
-    100%{
-
-        transform:scale(3);
-
-        opacity:0;
-
+    .text {
+        font-size: 15px;
     }
 
-}
-
-
-
-.card{
-
-    display:none;
-
-    background:white;
-
-    max-width:500px;
-
-    padding:40px 35px;
-
-    border-radius:25px;
-
-    box-shadow:0 15px 35px rgba(0,0,0,.15);
-
-    animation:showCard 1.2s ease;
-
-}
-
-
-
-@keyframes showCard{
-
-    from{
-
-        opacity:0;
-
-        transform:translateY(40px);
-
+    .highlight {
+        font-size: 16px;
     }
 
-
-
-    to{
-
-        opacity:1;
-
-        transform:translateY(0);
-
+    .gift-box {
+        font-size: 95px;
     }
-
 }
-
-
-
-h1{
-
-    color:#ff4d88;
-
-    margin-bottom:25px;
-
-    font-size:32px;
-
-}
-
-
-
-.text{
-
-    color:#666;
-
-    font-size:20px;
-
-    line-height:2;
-
-}
-
-
-
-.highlight{
-
-    margin-top:20px;
-
-    color:#ff4d88;
-
-    font-size:26px;
-
-    font-weight:600;
-
-    line-height:1.8;
-
-}
-
-
-
-.heart-final{
-
-    margin-top:25px;
-
-    font-size:40px;
-
-    animation:pulse 1.8s infinite;
-
-}
-
-
-
-@keyframes pulse{
-
-    0%{
-
-        transform:scale(1);
-
-    }
-
-    50%{
-
-        transform:scale(1.25);
-
-    }
-
-    100%{
-
-        transform:scale(1);
-
-    }
-
-}
-
-
-
-.heart{
-
-    position:absolute;
-
-    font-size:30px;
-
-    animation:fly 4s linear forwards;
-
-}
-
-
-
-@keyframes fly{
-
-
-
-    0%{
-
-        opacity:1;
-
-        transform:translateY(0) scale(1);
-
-    }
-
-
-
-    100%{
-
-        opacity:0;
-
-        transform:translateY(-600px) scale(2);
-
-    }
-
-
-
-}
-
-
-
-.tip{
-
-    margin-top:15px;
-
-    color:#666;
-
-}
-
-
-
 </style>
-
 </head>
-
-
 
 <body>
 
-
-
 <div class="container">
 
-
-
+    <!-- 禮物開場 -->
     <div id="giftSection">
-
-
-
-        <div class="gift-box" id="gift">
-
-            🎁
-
-        </div>
-
-
+        <div class="gift-box" id="gift">🎁</div>
 
         <h2>寶寶，點一下你的神秘禮物 ✨</h2>
-
         <p class="tip">裡面有我想對妳說的話</p>
-
-
-
     </div>
 
-
-
+    <!-- 告白卡片 -->
     <div class="card" id="card">
 
-
-
-        <h1>大王寶寶❤️</h1>
-
-
+        <h1>給大王寶寶 ❤️</h1>
 
         <div class="text">
 
-            工作有時候很忙，<br>
+            <p>
+                寶寶，這兩天工作比較忙，沒能好好陪妳，
+                但妳在我心裡的位置，從來沒有因為忙碌而改變。
+            </p>
 
-            所以沒能陪妳更多。
+            <p>
+                謝謝妳每天上班打卡，也謝謝妳願意陪著我。
+                原本平凡的日子，因為有妳，多了一點期待和色彩。
+                就算我們各自忙著，我也知道，
+                我們之間一直都有屬於彼此的時間。
+            </p>
+
+            <p>
+                雖然我有時候很白目、生性調皮，
+                但看見妳的笑容，我也就心滿意足了。😏
+            </p>
 
         </div>
-
-
 
         <div class="highlight">
-
-            但請記得，<br>
-
-            我的訊息可能會晚回，<br>
-
-            我的在乎不會。
-
+            我不一定每次都做得很好，<br>
+            但我會一直把妳放在心上。<br><br>
+            畢竟妳可是限量版，<br>
+            而我是那個很幸運、<br>
+            但偶爾有點欠揍的收藏家。❤️
         </div>
 
-
-
-        <div class="heart-final">
-
-            ❤️
-
-        </div>
-
-
+        <div class="heart-final">❤️</div>
 
     </div>
 
-
-
 </div>
 
-
-
 <script>
+const gift = document.getElementById("gift");
+const giftSection = document.getElementById("giftSection");
+const card = document.getElementById("card");
 
+let opened = false;
 
+gift.addEventListener("click", () => {
 
-const gift = document.getElementById('gift');
+    if (opened) return;
+    opened = true;
 
+    gift.classList.add("opening");
 
+    // 愛心飄落動畫
+    for (let i = 0; i < 35; i++) {
 
-gift.addEventListener('click',()=>{
+        setTimeout(() => {
 
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.textContent = ["❤️", "💕", "💗", "💖"][Math.floor(Math.random() * 4)];
 
-
-    gift.classList.add('opening');
-
-
-
-    for(let i=0;i<30;i++){
-
-
-
-        setTimeout(()=>{
-
-
-
-            const heart=document.createElement('div');
-
-
-
-            heart.className='heart';
-
-            heart.innerHTML='❤️';
-
-
-
-            heart.style.left=Math.random()*100 + 'vw';
-
-            heart.style.top='75vh';
-
-
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+            heart.style.fontSize = (18 + Math.random() * 18) + "px";
 
             document.body.appendChild(heart);
 
-
-
-            setTimeout(()=>{
-
+            setTimeout(() => {
                 heart.remove();
+            }, 5000);
 
-            },4000);
-
-
-
-        },i*80);
-
-
+        }, i * 80);
 
     }
 
-
-
-    setTimeout(()=>{
-
-
-
-        document.getElementById('giftSection').style.display='none';
-
-        document.getElementById('card').style.display='block';
-
-
-
-    },1200);
-
-
+    // 禮物消失，告白卡片出現
+    setTimeout(() => {
+        giftSection.style.display = "none";
+        card.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 1200);
 
 });
-
-
-
 </script>
 
-
-
 </body>
-
 </html>
