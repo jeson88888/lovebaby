@@ -1,301 +1,610 @@
-
 <!DOCTYPE html>
+
 <html lang="zh-TW">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>給妳的小禮物 ❤️</title>
+<title>DIAMOND VIP MEMBERSHIP</title>
 
 <style>
+
 * {
+
     margin: 0;
+
     padding: 0;
+
     box-sizing: border-box;
+
 }
 
 body {
+
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #ffcad4, #fff0f5);
+
+    background:
+
+        radial-gradient(circle at top, #34302a, #090909 70%);
+
+    color: #f5dfaa;
+
     font-family: "Microsoft JhengHei", sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
     overflow-x: hidden;
-    overflow-y: auto;
+
 }
 
 .container {
+
     width: 100%;
-    max-width: 500px;
+
+    max-width: 460px;
+
     text-align: center;
+
     position: relative;
+
     z-index: 1;
+
 }
 
-.gift-box {
-    font-size: 110px;
+/* 金色星光 */
+
+.sparkle {
+
+    position: fixed;
+
+    color: #d9b66e;
+
+    pointer-events: none;
+
+    animation: sparkle 3s linear infinite;
+
+}
+
+@keyframes sparkle {
+
+    0% { opacity: 0; transform: scale(.3); }
+
+    50% { opacity: 1; transform: scale(1.3); }
+
+    100% { opacity: 0; transform: scale(.3); }
+
+}
+
+/* 禮物 */
+
+.gift {
+
+    font-size: 100px;
+
     cursor: pointer;
-    display: inline-block;
-    animation: shake 2s infinite;
-    transition: .3s;
-    user-select: none;
-}
 
-.gift-box:hover {
-    transform: scale(1.1);
+    animation: shake 2s infinite;
+
 }
 
 @keyframes shake {
-    0%, 100% { transform: rotate(0); }
-    20% { transform: rotate(-8deg); }
-    40% { transform: rotate(8deg); }
-    60% { transform: rotate(-8deg); }
-    80% { transform: rotate(8deg); }
+
+    0%,100% { transform: rotate(0); }
+
+    25% { transform: rotate(-8deg); }
+
+    75% { transform: rotate(8deg); }
+
 }
 
-.opening {
-    animation: openGift 1.2s forwards;
-    pointer-events: none;
-}
+h2 {
 
-@keyframes openGift {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    50% {
-        transform: scale(1.5);
-        filter: drop-shadow(0 0 50px gold);
-    }
-    100% {
-        transform: scale(3);
-        opacity: 0;
-    }
-}
+    color: #e8cb8c;
 
-#giftSection h2 {
-    color: #a63d62;
     font-size: 22px;
-    margin-top: 15px;
+
+    margin-top: 20px;
+
 }
 
 .tip {
+
+    color: #a99a7c;
+
     margin-top: 12px;
-    color: #885c6c;
-    font-size: 15px;
+
+    font-size: 14px;
+
 }
+
+/* VIP 卡片 */
 
 .card {
+
     display: none;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.96);
-    padding: 32px 24px;
-    border-radius: 24px;
-    box-shadow: 0 15px 40px rgba(150, 70, 100, 0.18);
-    animation: showCard 1.2s ease;
-    text-align: left;
+
+    position: relative;
+
+    padding: 30px 24px;
+
+    border-radius: 22px;
+
+    background:
+
+        linear-gradient(145deg, #24211c, #090909);
+
+    border: 2px solid #c5a45e;
+
+    box-shadow:
+
+        0 0 20px rgba(218,180,100,.2),
+
+        0 0 60px rgba(218,180,100,.12);
+
+    animation: reveal 1.5s ease;
+
 }
 
-@keyframes showCard {
+@keyframes reveal {
+
     from {
+
         opacity: 0;
-        transform: translateY(35px);
+
+        transform: translateY(40px) scale(.9);
+
     }
+
     to {
+
         opacity: 1;
-        transform: translateY(0);
+
+        transform: translateY(0) scale(1);
+
     }
+
 }
 
-h1 {
-    color: #d94f7c;
-    font-size: 28px;
-    text-align: center;
-    margin-bottom: 25px;
+.vip-label {
+
+    letter-spacing: 6px;
+
+    font-size: 12px;
+
+    color: #d8b66e;
+
 }
 
-.text {
-    color: #62545a;
-    font-size: 16px;
+.crown {
+
+    font-size: 48px;
+
+    margin: 15px 0;
+
+}
+
+.title {
+
+    font-family: Georgia, serif;
+
+    font-size: 30px;
+
+    letter-spacing: 4px;
+
+    color: #f5dfaa;
+
+    text-shadow: 0 0 15px rgba(255,215,130,.3);
+
+}
+
+.subtitle {
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: #bda16b;
+
+    margin-top: 8px;
+
+}
+
+.line {
+
+    height: 1px;
+
+    background: linear-gradient(
+
+        to right,
+
+        transparent,
+
+        #d6b56f,
+
+        transparent
+
+    );
+
+    margin: 22px 0;
+
+}
+
+.owner {
+
+    font-size: 20px;
+
+    color: #f3d99d;
+
+    margin: 15px 0;
+
+}
+
+.owner span {
+
+    color: #d9b66e;
+
+}
+
+.info {
+
+    color: #c9b98f;
+
+    font-size: 14px;
+
     line-height: 2;
-    letter-spacing: 0.3px;
+
 }
 
-.text p {
-    margin-bottom: 18px;
-}
+h3 {
 
-.highlight {
-    margin-top: 22px;
-    padding: 16px;
-    background: #fff0f5;
-    border-radius: 15px;
-    color: #c74672;
+    color: #e3c27d;
+
     font-size: 17px;
-    font-weight: 600;
-    line-height: 1.9;
-    text-align: center;
+
+    margin-bottom: 14px;
+
+    letter-spacing: 2px;
+
 }
 
-.heart-final {
+ul {
+
+    list-style: none;
+
+    text-align: left;
+
+}
+
+li {
+
+    font-size: 14px;
+
+    color: #e0d5bd;
+
+    line-height: 2;
+
+    padding: 4px 0;
+
+}
+
+li::before {
+
+    content: "✦ ";
+
+    color: #d6b56f;
+
+}
+
+.special {
+
+    border: 1px solid rgba(214,181,111,.35);
+
+    border-radius: 12px;
+
+    padding: 17px;
+
+    margin-top: 18px;
+
+    text-align: left;
+
+    background: rgba(255,255,255,.025);
+
+}
+
+.special p {
+
+    color: #d6c8a9;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+}
+
+.signature {
+
+    margin-top: 25px;
+
+    color: #e5cb8e;
+
+    font-size: 15px;
+
+}
+
+.final {
+
     margin-top: 22px;
-    font-size: 35px;
-    text-align: center;
-    animation: pulse 1.8s infinite;
+
+    padding: 18px 10px;
+
+    border: 1px solid #c5a45e;
+
+    border-radius: 12px;
+
+    color: #f3d99d;
+
+    font-size: 18px;
+
+    line-height: 1.9;
+
 }
 
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
+.footer {
+
+    margin-top: 20px;
+
+    color: #a58b59;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
 }
 
-.heart {
-    position: fixed;
-    bottom: -40px;
-    font-size: 24px;
-    pointer-events: none;
-    z-index: 10;
-    animation: fly 4s linear forwards;
+.opening {
+
+    animation: open 1s forwards;
+
 }
 
-@keyframes fly {
-    0% {
-        opacity: 1;
-        transform: translateY(0) rotate(0deg) scale(1);
-    }
-    100% {
+@keyframes open {
+
+    to {
+
+        transform: scale(3);
+
         opacity: 0;
-        transform: translateY(-100vh) rotate(25deg) scale(1.6);
+
     }
+
 }
 
-@media (max-width: 400px) {
-    .card {
-        padding: 26px 20px;
-    }
+/* 金色飄落 */
 
-    h1 {
-        font-size: 25px;
-    }
+.gold {
 
-    .text {
-        font-size: 15px;
-    }
+    position: fixed;
 
-    .highlight {
-        font-size: 16px;
-    }
+    top: -20px;
 
-    .gift-box {
-        font-size: 95px;
-    }
+    pointer-events: none;
+
+    animation: fall 5s linear forwards;
+
 }
+
+@keyframes fall {
+
+    to {
+
+        transform: translateY(110vh) rotate(720deg);
+
+        opacity: 0;
+
+    }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-    <!-- 禮物開場 -->
     <div id="giftSection">
-        <div class="gift-box" id="gift">🎁</div>
 
-        <h2>大王寶寶🐷，點一下妳的神秘禮物 ✨</h2>
-        <p class="tip">裡面有我想對妳說的話</p>
+        <div class="gift" id="gift" onclick="openGift()">🎁</div>
+
+        <h2>寶寶專屬尊榮禮遇</h2>
+
+        <p class="tip">
+
+            A SPECIAL GIFT FOR MY QUEEN
+
+            <br><br>
+
+            點擊禮物，領取妳的專屬 VIP 權益。
+
+        </p>
+
     </div>
 
-    <!-- 告白卡片 -->
     <div class="card" id="card">
 
-        <h1>給大王寶寶 ❤️</h1>
+        <div class="vip-label">
 
-        <div class="text">
+            EXCLUSIVE MEMBERSHIP
 
-           <p>
-                寶寶，有時候工作比較忙，沒能好好陪妳，
-                但妳在我心裡的位置，從來沒有因為忙碌而改變。
-            </p>
-
-            <p>
-                謝謝妳每天上班打卡陪伴著。
-                原本平凡的日子，因為有妳，增添期待和色彩。
-                就算我們各自忙著，我也知道，
-                我們之間一直都有屬於彼此的時間。
-            </p>
-
-            <p>
-                雖然我有時候很白目、生性調皮，
-                但看見妳的笑容，我也就心滿意足了😏
-            </p>
-            
-            <p>
-                我不一定每次都做得很好，
-                但我會一直把妳放在心上。
-            </p>
-            
         </div>
 
-        <div class="highlight">
-            畢竟妳可是限量版，<br>
-            而我是那個很幸運、<br>
-            但偶爾有點欠揍的收藏家❤️
+        <div class="crown">👑</div>
+
+        <div class="title">
+
+            DIAMOND VIP
+
         </div>
 
-        <div class="heart-final">❤️</div>
+        <div class="subtitle">
+
+            FOREVER SPECIAL EDITION
+
+        </div>
+
+        <div class="line"></div>
+
+        <h3>🎫 永久調皮卷</h3>
+
+        <div class="owner">
+
+            持有人：<span>寶寶 ❤️</span>
+
+        </div>
+
+        <div class="info">
+
+            會員等級：最高尊榮 VIP<br>
+
+            使用期限：永久有效，無期限<br>
+
+            使用次數：無限次
+
+        </div>
+
+        <div class="line"></div>
+
+        <h3>✦ EXCLUSIVE PRIVILEGES</h3>
+
+        <ul>
+
+            <li>可以無條件調皮搗蛋。</li>
+
+            <li>可以無條件任性一下。</li>
+
+            <li>擁有起床重睡服務。</li>
+
+            <li>不需要每天都很乖，也值得被疼愛。</li>
+
+            <li>不管生活有多忙，擁有貝貝專屬時間。</li>
+
+            <li>任何時候都可以依賴著貝貝。</li>
+
+        </ul>
+
+        <div class="special">
+
+            <h3>✦ VIP SPECIAL TERMS</h3>
+
+            <p>◆ 本券不得轉讓、不得退還、不得取消。</p>
+
+            <p>◆ 享有貝貝永久偏心及疼愛權。</p>
+
+            <p>◆ 撒嬌、任性、調皮皆享有無限次使用權。</p>
+
+            <p>◆ 不開心時，享有專屬安慰服務。</p>
+
+            <p>◆ 本會員資格永久有效，不需續約。</p>
+
+            <p>◆ 全世界僅此一位，不開放其他人申請。</p>
+
+        </div>
+
+        <div class="line"></div>
+
+        <div class="signature">
+
+            簽發人：最疼妳的貝貝 ❤️
+
+        </div>
+
+        <div class="final">
+
+            妳可以永久調皮，<br>
+
+            我負責永久寵妳。 ❤️
+
+        </div>
+
+        <div class="footer">
+
+            ONE & ONLY · FOREVER YOURS
+
+            <br><br>
+
+            DIAMOND VIP MEMBER
+
+        </div>
 
     </div>
 
 </div>
 
 <script>
-const gift = document.getElementById("gift");
-const giftSection = document.getElementById("giftSection");
-const card = document.getElementById("card");
 
-let opened = false;
+function openGift() {
 
-gift.addEventListener("click", () => {
+    const gift = document.getElementById("gift");
 
-    if (opened) return;
-    opened = true;
+    const section = document.getElementById("giftSection");
 
     gift.classList.add("opening");
 
-    // 愛心飄落動畫
-    for (let i = 0; i < 35; i++) {
-
-        setTimeout(() => {
-
-            const heart = document.createElement("div");
-            heart.className = "heart";
-            heart.textContent = ["❤️", "💕", "💗", "💖"][Math.floor(Math.random() * 4)];
-
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (3 + Math.random() * 2) + "s";
-            heart.style.fontSize = (18 + Math.random() * 18) + "px";
-
-            document.body.appendChild(heart);
-
-            setTimeout(() => {
-                heart.remove();
-            }, 5000);
-
-        }, i * 80);
-
-    }
-
-    // 禮物消失，告白卡片出現
     setTimeout(() => {
-        giftSection.style.display = "none";
-        card.style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 1200);
 
-});
+        section.style.display = "none";
+
+        document.getElementById("card").style.display = "block";
+
+        createGold();
+
+    }, 900);
+
+}
+
+function createGold() {
+
+    setInterval(() => {
+
+        const gold = document.createElement("div");
+
+        gold.className = "gold";
+
+        gold.innerHTML = ["✦","✨","♛","✧"][
+
+            Math.floor(Math.random()*4)
+
+        ];
+
+        gold.style.left = Math.random()*100 + "vw";
+
+        gold.style.fontSize = (12+Math.random()*18)+"px";
+
+        gold.style.color = "#e8c77d";
+
+        gold.style.animationDuration = (3+Math.random()*4)+"s";
+
+        document.body.appendChild(gold);
+
+        setTimeout(() => gold.remove(),7000);
+
+    },350);
+
+}
+
 </script>
 
 </body>
+
 </html>
+
